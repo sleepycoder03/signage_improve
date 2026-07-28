@@ -10,5 +10,5 @@ test.each([
 ])("renders an honest first-stage route shell", (Page, heading) => {
   render(<Page />);
   expect(screen.getByRole("heading", { name: heading })).toBeInTheDocument();
-  expect(screen.getByText(/第一阶段/)).toBeInTheDocument();
+  expect(screen.getByText("第一阶段 · 结构预览")).toBeInTheDocument();
 });
