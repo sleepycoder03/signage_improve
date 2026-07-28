@@ -1,6 +1,6 @@
 # Initial Platform Vertical Slice Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]` / `- [x]`) syntax for tracking.
 
 **Goal:** Build a polished, runnable desktop-first web foundation for the age-friendly safety-sign platform, including the research dashboard, the five-step analysis entry flow, domain contracts, and route shells for the remaining MVP areas.
 
@@ -43,7 +43,7 @@ Out of scope for this slice: FastAPI, SQLite, Redis, actual uploads, document pa
 - Create: `apps/web/src/app/globals.css`
 - Test: `apps/web/src/app/page.test.tsx`
 
-- [ ] **Step 1: Write the failing home-page smoke test**
+- [x] **Step 1: Write the failing home-page smoke test**
 
 ```tsx
 import { render, screen } from "@testing-library/react";
@@ -55,21 +55,21 @@ test("renders the product dashboard heading", () => {
 });
 ```
 
-- [ ] **Step 2: Run the test and verify it cannot run before workspace setup**
+- [x] **Step 2: Run the test and verify it cannot run before workspace setup**
 
 Run: `pnpm --dir apps/web test --run src/app/page.test.tsx`
 Expected: FAIL because the web package and test runner do not exist.
 
-- [ ] **Step 3: Create the workspace and minimal page**
+- [x] **Step 3: Create the workspace and minimal page**
 
 Create scripts for `dev`, `build`, `test`, `typecheck`, and `lint`. Configure the `@/*` alias and jsdom. Implement a minimal layout importing `globals.css` and a page containing the exact heading `安全标识研究工作台`.
 
-- [ ] **Step 4: Install dependencies and run the smoke test**
+- [x] **Step 4: Install dependencies and run the smoke test**
 
 Run: `pnpm install && pnpm --dir apps/web test --run src/app/page.test.tsx`
 Expected: PASS, 1 test.
 
-- [ ] **Step 5: Commit the scaffold**
+- [x] **Step 5: Commit the scaffold**
 
 ```bash
 git add package.json pnpm-workspace.yaml pnpm-lock.yaml apps/web
@@ -82,7 +82,7 @@ git commit -m "chore: scaffold tested web workspace"
 - Create: `apps/web/src/domain/analysis-task.ts`
 - Test: `apps/web/src/domain/analysis-task.test.ts`
 
-- [ ] **Step 1: Write failing tests for state labels and legal transitions**
+- [x] **Step 1: Write failing tests for state labels and legal transitions**
 
 ```ts
 import { canTransition, getTaskStatusMeta } from "./analysis-task";
@@ -103,21 +103,21 @@ test("describes failed tasks as retryable attention items", () => {
 });
 ```
 
-- [ ] **Step 2: Run the domain test and verify RED**
+- [x] **Step 2: Run the domain test and verify RED**
 
 Run: `pnpm --dir apps/web test --run src/domain/analysis-task.test.ts`
 Expected: FAIL because `analysis-task.ts` does not exist.
 
-- [ ] **Step 3: Implement the frozen state union and transition map**
+- [x] **Step 3: Implement the frozen state union and transition map**
 
 Define the specification states: `draft`, `uploaded`, `detecting`, `candidate_selection`, `correction`, `standardized`, `evaluating`, `evaluated`, `generating`, `completed`, `failed`. Export `AnalysisTaskStatus`, `canTransition(from, to)`, `getTaskStatusMeta(status)`, and a Chinese label/tone mapping. Only adjacent happy-path transitions are legal; any background state may enter `failed`.
 
-- [ ] **Step 4: Run the domain tests**
+- [x] **Step 4: Run the domain tests**
 
 Run: `pnpm --dir apps/web test --run src/domain/analysis-task.test.ts`
 Expected: PASS, 3 tests.
 
-- [ ] **Step 5: Commit the domain contract**
+- [x] **Step 5: Commit the domain contract**
 
 ```bash
 git add apps/web/src/domain
@@ -135,7 +135,7 @@ git commit -m "feat: define analysis task state contract"
 - Modify: `apps/web/src/app/globals.css`
 - Test: `apps/web/src/components/layout/app-shell.test.tsx`
 
-- [ ] **Step 1: Write a failing navigation test**
+- [x] **Step 1: Write a failing navigation test**
 
 ```tsx
 render(<AppShell pathname="/">内容</AppShell>);
@@ -144,21 +144,21 @@ expect(screen.getByRole("link", { name: "工作台" })).toHaveAttribute("aria-cu
 expect(screen.getByText("适老化指南 v1.2")).toBeInTheDocument();
 ```
 
-- [ ] **Step 2: Run the shell test and verify RED**
+- [x] **Step 2: Run the shell test and verify RED**
 
 Run: `pnpm --dir apps/web test --run src/components/layout/app-shell.test.tsx`
 Expected: FAIL because the shell components do not exist.
 
-- [ ] **Step 3: Implement shell components and visual tokens**
+- [x] **Step 3: Implement shell components and visual tokens**
 
 Use a deep ink sidebar, warm paper page surface, safety-teal primary action, amber evidence accents, and high-contrast typography. Include skip link, semantic navigation, visible keyboard focus, current profile/standard versions, cloud-processing indicator, and a compact mobile header. Avoid gradients. Use Lucide icons with text labels.
 
-- [ ] **Step 4: Run the shell test and typecheck**
+- [x] **Step 4: Run the shell test and typecheck**
 
 Run: `pnpm --dir apps/web test --run src/components/layout/app-shell.test.tsx && pnpm --dir apps/web typecheck`
 Expected: PASS and no TypeScript errors.
 
-- [ ] **Step 5: Commit the shell**
+- [x] **Step 5: Commit the shell**
 
 ```bash
 git add apps/web/src/components/layout apps/web/src/app/layout.tsx apps/web/src/app/globals.css
@@ -178,7 +178,7 @@ git commit -m "feat: add accessible research platform shell"
 - Modify: `apps/web/src/app/globals.css`
 - Test: `apps/web/src/components/dashboard/dashboard-page.test.tsx`
 
-- [ ] **Step 1: Write a failing dashboard behavior test**
+- [x] **Step 1: Write a failing dashboard behavior test**
 
 Render the dashboard with fixture data and assert:
 
@@ -190,21 +190,21 @@ expect(screen.getByText("养老机构东侧走廊")).toBeInTheDocument();
 expect(screen.getByText("72")).toBeInTheDocument();
 ```
 
-- [ ] **Step 2: Run the dashboard test and verify RED**
+- [x] **Step 2: Run the dashboard test and verify RED**
 
 Run: `pnpm --dir apps/web test --run src/components/dashboard/dashboard-page.test.tsx`
 Expected: FAIL because dashboard modules do not exist.
 
-- [ ] **Step 3: Implement typed fixture data and dashboard components**
+- [x] **Step 3: Implement typed fixture data and dashboard components**
 
 The dashboard must show: current scoring/standard versions, new-analysis call to action, queue status, completed count, average score, review count, a recent-task table, and a five-step research workflow explanation. Status badges must come from `getTaskStatusMeta` rather than duplicated strings.
 
-- [ ] **Step 4: Run dashboard and complete test suite**
+- [x] **Step 4: Run dashboard and complete test suite**
 
 Run: `pnpm --dir apps/web test --run src/components/dashboard/dashboard-page.test.tsx && pnpm --dir apps/web test --run`
 Expected: PASS with all tests green.
 
-- [ ] **Step 5: Commit the dashboard**
+- [x] **Step 5: Commit the dashboard**
 
 ```bash
 git add apps/web/src/domain/dashboard.ts apps/web/src/components/dashboard apps/web/src/app/page.tsx apps/web/src/app/globals.css
@@ -222,7 +222,7 @@ git commit -m "feat: build research dashboard vertical slice"
 - Test: `apps/web/src/domain/upload-policy.test.ts`
 - Test: `apps/web/src/components/analysis/new-analysis-page.test.tsx`
 
-- [ ] **Step 1: Write failing upload-policy tests**
+- [x] **Step 1: Write failing upload-policy tests**
 
 ```ts
 expect(validateImageFile({ type: "image/jpeg", size: 2_000_000 })).toEqual({ ok: true });
@@ -236,34 +236,34 @@ expect(validateImageFile({ type: "image/png", size: 16_000_001 })).toEqual({
 });
 ```
 
-- [ ] **Step 2: Run upload-policy tests and verify RED**
+- [x] **Step 2: Run upload-policy tests and verify RED**
 
 Run: `pnpm --dir apps/web test --run src/domain/upload-policy.test.ts`
 Expected: FAIL because the validator does not exist.
 
-- [ ] **Step 3: Implement the minimal upload policy**
+- [x] **Step 3: Implement the minimal upload policy**
 
 Accept JPEG, PNG, and WebP; reject files over 16 MB; return a discriminated result with an exact user-facing message.
 
-- [ ] **Step 4: Write the failing analysis-page component test**
+- [x] **Step 4: Write the failing analysis-page component test**
 
 Assert that the page contains all five step names, the upload control, format limits, privacy notice, image-quality guidance, and a disabled continue button before file selection.
 
-- [ ] **Step 5: Run the page test and verify RED**
+- [x] **Step 5: Run the page test and verify RED**
 
 Run: `pnpm --dir apps/web test --run src/components/analysis/new-analysis-page.test.tsx`
 Expected: FAIL because the page components do not exist.
 
-- [ ] **Step 6: Implement the interactive upload entry page**
+- [x] **Step 6: Implement the interactive upload entry page**
 
 Provide drag/drop and file-picker input, client-side validation, selected-file summary, remove action, and enabled `开始识别候选标识` button after a valid selection. Do not upload or fake processing. The five-step indicator must mark `上传照片` current and later steps pending.
 
-- [ ] **Step 7: Run focused and full tests**
+- [x] **Step 7: Run focused and full tests**
 
 Run: `pnpm --dir apps/web test --run src/domain/upload-policy.test.ts src/components/analysis/new-analysis-page.test.tsx && pnpm --dir apps/web test --run`
 Expected: PASS with all tests green.
 
-- [ ] **Step 8: Commit the analysis entry flow**
+- [x] **Step 8: Commit the analysis entry flow**
 
 ```bash
 git add apps/web/src/domain/upload-policy.ts apps/web/src/components/analysis apps/web/src/app/analysis
@@ -279,25 +279,25 @@ git commit -m "feat: add analysis upload entry flow"
 - Create: `apps/web/src/app/methodology/page.tsx`
 - Test: `apps/web/src/app/routes.test.tsx`
 
-- [ ] **Step 1: Write a failing route-shell test**
+- [x] **Step 1: Write a failing route-shell test**
 
 Render each route component and assert exact headings: `评分体系`, `历史任务`, and `方法与数据说明`. Assert each page clearly labels its current first-release status and describes the next functional milestone without using fake buttons.
 
-- [ ] **Step 2: Run the route test and verify RED**
+- [x] **Step 2: Run the route test and verify RED**
 
 Run: `pnpm --dir apps/web test --run src/app/routes.test.tsx`
 Expected: FAIL because the route components do not exist.
 
-- [ ] **Step 3: Implement useful, honest route shells**
+- [x] **Step 3: Implement useful, honest route shells**
 
 Each shell should reuse the app typography and panel styles, explain what the approved specification includes, and expose no controls that pretend to work. Add small structured previews: scoring rule fields, history filters, and evidence/version principles.
 
-- [ ] **Step 4: Run route tests and typecheck**
+- [x] **Step 4: Run route tests and typecheck**
 
 Run: `pnpm --dir apps/web test --run src/app/routes.test.tsx && pnpm --dir apps/web typecheck`
 Expected: PASS and no TypeScript errors.
 
-- [ ] **Step 5: Commit route shells**
+- [x] **Step 5: Commit route shells**
 
 ```bash
 git add apps/web/src/components/shared apps/web/src/app/scoring-profiles apps/web/src/app/history apps/web/src/app/methodology apps/web/src/app/routes.test.tsx
@@ -309,25 +309,25 @@ git commit -m "feat: add platform route foundations"
 **Files:**
 - Modify only if verification reveals defects.
 
-- [ ] **Step 1: Run complete automated verification**
+- [x] **Step 1: Run complete automated verification**
 
 Run: `pnpm --dir apps/web test --run && pnpm --dir apps/web typecheck && pnpm --dir apps/web build`
 Expected: all tests pass, typecheck exits 0, and Next.js production build exits 0.
 
-- [ ] **Step 2: Launch the development server**
+- [x] **Step 2: Launch the development server**
 
 Run: `pnpm --dir apps/web dev`
 Expected: localhost server starts without runtime errors.
 
-- [ ] **Step 3: Browser QA at desktop and mobile widths**
+- [x] **Step 3: Browser QA at desktop and mobile widths**
 
 Check `/`, `/analysis/new`, `/scoring-profiles`, `/history`, and `/methodology`. Verify no horizontal overflow, navigation current state, visible keyboard focus, readable Chinese typography, upload selection/removal behavior, and console free of errors.
 
-- [ ] **Step 4: Capture screenshots**
+- [x] **Step 4: Capture screenshots**
 
 Save desktop dashboard and analysis-entry screenshots under `artifacts/qa/` for review; keep the directory ignored unless the user asks to version the images.
 
-- [ ] **Step 5: Commit any QA fixes**
+- [x] **Step 5: Commit any QA fixes**
 
 ```bash
 git add apps/web

@@ -364,7 +364,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .phase-chip { display: inline-flex; flex: 0 0 auto; align-items: center; gap: 7px; padding: 8px 11px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink-600); font-size: 9px; font-weight: 750; }
 .foundation-grid { display: grid; gap: 20px; }
 .foundation-grid--scoring { grid-template-columns: 300px minmax(0, 1fr); }
-.foundation-card { padding: 22px; border: 1px solid var(--line); border-radius: 15px; background: var(--surface); box-shadow: var(--shadow-sm); }
+.foundation-card { min-width: 0; padding: 22px; border: 1px solid var(--line); border-radius: 15px; background: var(--surface); box-shadow: var(--shadow-sm); }
 .foundation-card__heading { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; }
 .foundation-card__heading > svg { color: var(--teal); }
 .foundation-card__heading span { color: var(--teal); font-size: 8px; font-weight: 850; letter-spacing: .12em; }

@@ -11,3 +11,5 @@ dist/
 build/
 
 .worktrees/
+*.tsbuildinfo
+artifacts/
