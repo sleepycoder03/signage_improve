@@ -7,11 +7,5 @@
     "build": "pnpm --dir apps/web build",
     "test": "pnpm --dir apps/web test --run",
     "typecheck": "pnpm --dir apps/web typecheck"
-  },
-  "pnpm": {
-    "onlyBuiltDependencies": [
-      "sharp",
-      "unrs-resolver"
-    ]
   }
 }
