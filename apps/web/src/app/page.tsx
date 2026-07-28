@@ -1,3 +1,6 @@
+import { DashboardPage } from "@/components/dashboard/dashboard-page";
+import { dashboardFixture } from "@/domain/dashboard";
+
 export default function HomePage() {
-  return <h1>安全标识研究工作台</h1>;
+  return <DashboardPage data={dashboardFixture} />;
 }
